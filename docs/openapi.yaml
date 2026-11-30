@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: SkillSwap API
+  version: 1.0.0
+  description: REST API for the SkillSwap peer learning platform.
+servers:
+  - url: http://localhost:5000/api
+paths:
+  /health:
+    get:
+      summary: API health check
+      responses:
+        '200': { description: Service is healthy }
+  /auth/register:
+    post:
+      summary: Register a new user with 120 credits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                course: { type: string }
+                year: { type: string }
+      responses:
+        '201': { description: Account created }
+        '400': { description: Validation error }
+        '409': { description: Email already registered }
+  /auth/login:
+    post:
+      summary: Sign in
+      responses:
+        '200': { description: JWT and user profile returned }
+        '401': { description: Incorrect credentials }
+  /mentors:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Discover mentors
+      responses:
+        '200': { description: Mentor list }
+  /mentors/topics:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get topics and subtopics
+      responses:
+        '200': { description: Topic tree }
+  /sessions:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List current user's sessions
+      responses:
+        '200': { description: Sessions }
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Book a session and deduct credits
+      responses:
+        '201': { description: Session booked }
+        '400': { description: Validation or insufficient credits }
+  /wallet:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Read current user's wallet
+      responses:
+        '200': { description: Balance and transactions }
+  /projects:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List projects
+      responses:
+        '200': { description: Project list }
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Create a project
+      responses:
+        '201': { description: Project created }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

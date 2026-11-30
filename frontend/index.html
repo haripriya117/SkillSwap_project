@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#246b50">
+  <title>SkillSwap — Learn, Teach, Build Together</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-left">
+      <div class="brand light"><span class="logo">↗</span><span>skill<span>swap</span></span></div>
+      <div class="auth-copy">
+        <div class="eyebrow">LEARN · TEACH · BUILD TOGETHER</div>
+        <h1>Your next skill starts with a swap.</h1>
+        <p>Meet students who know what you want to learn — and share the skills you already have.</p>
+        <ul><li>✳ Learn from students, not just tutorials</li><li>◈ Earn credits by teaching what you know</li><li>♧ Find teammates for your next big idea</li></ul>
+      </div>
+      <small>A student-powered learning community.</small>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="eyebrow">WELCOME TO SKILLSWAP</div>
+        <div class="auth-tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2><p>Sign in with your registered email and password.</p>
+          <label>Email<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+          <button type="button" class="text-btn" id="forgotBtn">Forgot password?</button>
+          <button class="btn primary full" type="submit">Sign in →</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Create your account</h2><p>Your new account starts with 120 learning credits.</p>
+          <label>Full name<input id="regName" required minlength="2" maxlength="80" placeholder="Your name"></label>
+          <label>Email<input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <label>Course / department<input id="regCourse" placeholder="e.g. Computer Science"></label>
+          <label>Study year<select id="regYear"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select></label>
+          <p class="role-note">Your account includes both roles. You can switch between Mentor and Learner dashboards anytime.</p>
+          <label>Skills I can teach (optional)<input id="regTeach" placeholder="Python, C, UI design"></label>
+          <label>Skills I want to learn (optional)<input id="regLearn" placeholder="MongoDB, React, Java"></label>
+          <button class="btn primary full" type="submit">Create account →</button>
+        </form>
+        <form id="resetForm" class="auth-form hidden"><h2>Choose a new password</h2><label>New password<input id="resetPassword" type="password" minlength="8" required></label><button class="btn primary full">Update password</button></form>
+        <p class="auth-foot">Your account details are stored securely. Passwords are never saved as plain text.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home"><span class="logo">↗</span><span>skill<em>swap</em></span></a>
+      <div><div class="nav-label">Workspace</div><nav class="nav">
+        <button class="active" data-view="home">⌂ Overview</button><button data-view="discover">⌕ Discover skills</button><button data-view="sessions">▦ My sessions</button><button data-view="wallet">◈ Credit wallet</button><button data-view="teams">♧ Project teams</button><button data-view="profile">◎ My profile</button>
+      </nav></div>
+      <div class="side-bottom">
+        <div class="credit-card"><small>Your learning balance</small><h2><span id="sideCredits">120</span> <small>cr</small></h2><p>Teach a skill. Unlock a new one.</p><button data-view="discover">Find a skill ↗</button></div>
+        <div class="profile-mini"><div class="avatar" id="sideInitials">S</div><div><b id="sideName">Student</b><small id="sideCourse">Student</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">↗ skillswap</div><div class="crumb">Workspace / <b id="crumb">Overview</b></div><div class="top-actions"><button class="btn outline small" id="notificationBtn">Notifications <span id="notificationCount"></span></button><span class="top-user" id="topUser"></span><button class="btn outline small" id="logoutBtn">Log out</button></div></header>
+      <div class="mobile-nav"><button data-view="home">Home</button><button data-view="discover">Discover</button><button data-view="sessions">Sessions</button><button data-view="wallet">Wallet</button><button data-view="teams">Teams</button><button data-view="profile">Profile</button></div>
+      <div class="content">
+        <section class="view active" id="home">
+          <div class="eyebrow" id="dashboardRoleLabel">YOUR LEARNING SPACE</div><h1 id="welcomeTitle">Ready to grow?</h1><p class="muted" id="dashboardRoleDescription">Your next big skill could be one conversation away.</p><div id="dashboardRolePanel"></div>
+          <div class="hero"><div><div class="eyebrow lime">LEARN · TEACH · BUILD</div><h2>Your skills are worth sharing.<br>Your curiosity is worth investing in.</h2><p>Swap what you know for what you want to learn. No money needed — just skills, time, and teamwork.</p><button class="btn lime-btn" data-view="discover">Explore skills ↗</button></div><div class="hero-orbit">✳<span>Teach + earn</span></div></div>
+          <div class="stats">
+            <article class="stat"><small>Credit balance</small><strong id="homeCredits">120 cr</strong></article>
+            <article class="stat"><small>Upcoming sessions</small><strong id="upcomingCount">0</strong></article>
+            <article class="stat"><small>Completed sessions</small><strong id="completedCount">0</strong></article>
+            <article class="stat"><small>Skills listed</small><strong id="skillCount">0</strong></article>
+          </div>
+          <div class="section-head"><div><h2>Your upcoming sessions</h2><p class="muted">Bookings saved to your account.</p></div><button class="text-btn" data-view="sessions">View all ↗</button></div>
+          <div class="panel" id="homeSessions"><div class="empty">No booked sessions yet. Discover a mentor to get started.</div></div>
+          <div id="homeMentorsSection"><div class="section-head"><div><h2>People you might click with</h2><p class="muted">Students sharing what they know.</p></div><button class="text-btn" data-view="discover">Browse all ↗</button></div>
+          <div class="people-grid" id="homeMentors"></div></div>
+        </section>
+
+        <section class="view" id="discover">
+          <div class="eyebrow">FIND YOUR PEOPLE</div><h1>What do you want to learn?</h1><p class="muted">Find a peer who knows the thing you're curious about.</p>
+          <div class="searchbar"><input id="mentorSearch" placeholder="Search a skill, topic or student name..."><button class="btn dark" id="searchMentors">Search</button></div>
+          <div class="people-grid" id="mentorGrid"><div class="empty">Loading mentors…</div></div>
+        </section>
+
+        <section class="view" id="sessions">
+          <div class="eyebrow">MAKE TIME TO GROW</div><h1>My learning sessions</h1><p class="muted">Your bookings and teaching sessions, all in one place.</p>
+          <div id="roleWorkspace"></div><div class="section-head"><h2>All sessions</h2><button class="btn primary" data-view="discover">+ Book a session</button></div>
+          <div class="panel" id="sessionList"><div class="empty">You have no sessions yet.</div></div>
+        </section>
+
+        <section class="view" id="wallet">
+          <div class="eyebrow">TIME IS YOUR CURRENCY</div><h1>Your credit wallet</h1><p class="muted">Teach to earn. Learn to spend.</p>
+          <div class="wallet-hero"><div><small>WALLET OWNER</small><p id="walletEmail" class="wallet-email"></p><small>AVAILABLE BALANCE</small><h2 id="walletCredits">120 credits</h2><p>One wallet shared across your Mentor and Learner activity.</p></div><div class="wallet-symbol">◈</div></div>
+          <div class="panel"><div class="panel-head"><h2>Transaction history</h2></div><div id="transactions"><div class="empty">No transactions yet.</div></div></div>
+        </section>
+
+        <section class="view" id="teams">
+          <div class="eyebrow">BETTER THINGS HAPPEN TOGETHER</div><h1>Find your project people.</h1><p class="muted">Meet students with complementary skills.</p>
+          <div class="section-head"><h2>Projects looking for teammates</h2><button class="btn primary" id="openProject">+ Post an idea</button></div>
+          <div class="team-grid" id="projectGrid"><div class="empty">Loading projects…</div></div>
+        </section>
+
+        <section class="view" id="profile">
+          <div class="eyebrow">YOUR SKILLS, YOUR STORY</div><h1>Build your learning profile.</h1><p class="muted">Update your account details and role-specific skills.</p>
+          <div class="profile-grid">
+            <form class="panel form-grid" id="profileForm"><h2 class="full">Profile details</h2>
+              <label class="full">Your name<input id="profileName" required></label>
+              <label>Course / department<input id="profileCourse"></label>
+              <label>Study year<select id="profileYear"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select></label>
+              <label class="full">About you<textarea id="profileBio" rows="4"></textarea></label>
+              <label class="full" id="profileTeachWrap">Skills I can teach <input id="profileTeach" placeholder="Python, Figma, HTML & CSS"></label>
+              <label class="full" id="profileLearnWrap">Skills I want to learn <input id="profileLearn" placeholder="React, UI Design"></label>
+              <label class="full">Availability<select id="profileAvailability"><option>Flexible</option><option>Weekday evenings</option><option>Weekends</option><option>Weekday mornings</option></select></label>
+              <button class="btn primary full" type="submit">Save profile</button>
+            </form>
+            <div class="panel"><h2>Your account</h2><p class="muted">Your email is your account identifier.</p><p id="profileEmail"></p><div class="credit-card"><small>Learning balance</small><h2 id="profileCredits">120 cr</h2></div><p class="muted tiny">Add teaching skills to appear in Discover so other students can book you.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal"><form class="modal" id="bookingForm">
+    <button type="button" class="close" data-close="bookingModal">×</button><div class="eyebrow">MENTOR AVAILABILITY</div><h2>Request a learning session</h2><p class="muted" id="bookingMentorLabel"></p>
+    <input type="hidden" id="bookingMentorId"><label>Available mentor slot<select id="bookingSlot" required><option value="">Choose a slot</option></select></label>
+    <p class="cost-note" id="bookingCostLabel">Choose a slot to view the credit cost.</p>
+    <div class="modal-actions"><button type="button" class="btn outline" data-close="bookingModal">Cancel</button><button class="btn primary" type="submit">Send request</button></div>
+  </form></div>
+  <div class="modal-backdrop" id="forgotModal"><form class="modal" id="forgotForm"><button type="button" class="close" data-close="forgotModal">×</button><h2>Reset password</h2><p class="muted">Enter your account email. We will send a reset link if SMTP is configured.</p><label>Email<input id="forgotEmail" type="email" required></label><div class="modal-actions"><button type="submit" class="btn primary">Send reset link</button></div><p id="forgotResult" class="muted"></p></form></div>
+  <div class="modal-backdrop" id="projectModal"><form class="modal" id="projectForm">
+    <button type="button" class="close" data-close="projectModal">×</button><div class="eyebrow">START SOMETHING</div><h2>Post a project idea</h2>
+    <label>Project name<input id="projectTitle" required minlength="3"></label>
+    <label>Description<textarea id="projectDescription" required minlength="10"></textarea></label>
+    <label>Skills needed<input id="projectSkills" required placeholder="React, design, research"></label>
+    <label>Team capacity<input id="projectCapacity" type="number" min="2" max="20" value="4"></label>
+    <div class="modal-actions"><button type="button" class="btn outline" data-close="projectModal">Cancel</button><button class="btn primary" type="submit">Publish project</button></div>
+  </form></div>
+  <div class="modal-backdrop" id="rescheduleModal"><form class="modal" id="rescheduleForm">
+    <button type="button" class="close" data-close="rescheduleModal">×</button><div class="eyebrow">RESCHEDULE SESSION</div><h2>Choose a new date and time</h2>
+    <p class="muted">Select the proposed date and time using the calendar picker. Your mentor must approve this change.</p>
+    <input type="hidden" id="rescheduleSessionId">
+    <label>New date & time<input id="rescheduleDateTime" type="datetime-local" required></label>
+    <div class="modal-actions"><button type="button" class="btn outline" data-close="rescheduleModal">Cancel</button><button class="btn primary" type="submit">Send reschedule request</button></div>
+  </form></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/app.js" defer></script>
+</body></html>

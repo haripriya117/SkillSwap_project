@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({mentor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},topic:{type:String,required:true},subtopic:{type:String,required:true},startsAt:{type:Date,required:true},durationMinutes:{type:Number,default:60},credits:{type:Number,default:15,min:1},mode:{type:String,enum:['Online','In person'],default:'Online'},location:{type:String,default:''},status:{type:String,enum:['available','reserved','unavailable'],default:'available'}},{timestamps:true});
+schema.index({mentor:1,startsAt:1},{unique:true});module.exports=mongoose.models.Slot||mongoose.model('Slot',schema);
